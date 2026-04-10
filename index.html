@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoLegado 2026 | Sustentabilidade Criativa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <style>
+        :root {
+            --primary: #1b4d3e;
+            --secondary: #38b000;
+            --accent: #ffcc00;
+            --sky: #00b4d8;
+            --light: #f8f9fa;
+            --dark: #1a1a1a;
+            --glass: rgba(255, 255, 255, 0.9);
+            --grad: linear-gradient(135deg, #1b4d3e 0%, #38b000 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background-color: #f0f4f1; color: var(--dark); overflow-x: hidden; }
+
+        /* Scrollbar Personalizada */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 5px; }
+
+        /* Barra Administrativa */
+        #admin-toolbar {
+            background: rgba(26, 26, 26, 0.95); backdrop-filter: blur(10px); color: white; 
+            padding: 12px 5%; display: none; justify-content: space-between; align-items: center; 
+            position: fixed; top: 0; left: 0; right: 0; z-index: 9999; border-bottom: 2px solid var(--accent);
+        }
+
+        /* Header Moderno */
+        header {
+            background: var(--glass); backdrop-filter: blur(10px); padding: 15px 5%; 
+            display: flex; justify-content: space-between; align-items: center; 
+            position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+        }
+
+        .logo { font-family: 'Montserrat'; font-weight: 800; font-size: 1.5rem; color: var(--primary); display: flex; align-items: center; gap: 10px; }
+        .logo i { color: var(--secondary); font-size: 1.8rem; }
+
+        nav { display: flex; gap: 20px; align-items: center; }
+        nav a { text-decoration: none; color: var(--dark); font-weight: 600; transition: 0.3s; position: relative; }
+        nav a::after { content: ''; position: absolute; width: 0; height: 3px; bottom: -5px; left: 0; background: var(--secondary); transition: 0.3s; }
+        nav a:hover::after { width: 100%; }
+
+        .btn-adm-trigger { background: var(--primary); color: white; padding: 8px 18px; border-radius: 50px; cursor: pointer; border: none; font-weight: 600; transition: 0.3s; }
+        .btn-adm-trigger:hover { background: var(--secondary); transform: scale(1.05); }
+
+        /* Hero Section Dinâmica */
+        .hero {
+            height: 70vh; background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1473448912268-2022ce9509d8?q=80&w=1200');
+            background-size: cover; background-position: center; background-attachment: fixed;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: white; text-align: center; padding: 20px;
+        }
+        .hero h1 { font-family: 'Montserrat'; font-size: 4rem; font-weight: 800; margin-bottom: 15px; text-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .hero p { font-size: 1.3rem; max-width: 800px; background: rgba(0,0,0,0.3); padding: 10px 20px; border-radius: 10px; }
+
+        /* Seções Generais */
+        section { padding: 100px 8%; position: relative; }
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-family: 'Montserrat'; font-size: 2.8rem; color: var(--primary); position: relative; }
+        .section-title h2 span { color: var(--secondary); }
+
+        /* Grid de Notícias */
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 35px; }
+        .news-card { 
+            background: white; border-radius: 25px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.08); 
+            transition: 0.4s; position: relative; border: 1px solid rgba(0,0,0,0.05);
+        }
+        .news-card:hover { transform: translateY(-15px); box-shadow: 0 20px 45px rgba(56, 176, 0, 0.15); }
+        .news-card img { width: 100%; height: 250px; object-fit: cover; }
+        .news-card .content { padding: 25px; }
+        .news-card h3 { color: var(--primary); margin-bottom: 15px; font-size: 1.4rem; }
+
+        /* Mural Criativo */
+        .mural-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .mural-card { 
+            background: white; border-radius: 20px; padding: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            position: relative; overflow: hidden; transform: rotate(calc(var(--r, 0deg))); transition: 0.3s;
+        }
+        .mural-card:hover { transform: rotate(0deg) scale(1.05); z-index: 10; }
+        .mural-card img { width: 100%; height: 280px; object-fit: cover; border-radius: 15px; }
+        .turma-badge { 
+            position: absolute; top: 20px; left: 20px; background: var(--accent); color: var(--primary); 
+            padding: 5px 15px; border-radius: 50px; font-weight: 800; font-size: 0.8rem;
+        }
+
+        /* Quiz Interativo Moderno */
+        .quiz-box { 
+            background: var(--grad); border-radius: 30px; padding: 50px; color: white; 
+            max-width: 900px; margin: 0 auto; box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            text-align: center; position: relative; overflow: hidden;
+        }
+        .quiz-box::before { content: '❓'; position: absolute; font-size: 10rem; opacity: 0.1; right: -20px; bottom: -20px; }
+        .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 30px; }
+        .option-btn { 
+            background: rgba(255,255,255,0.15); border: 2px solid rgba(255,255,255,0.3); padding: 20px; 
+            border-radius: 15px; cursor: pointer; transition: 0.3s; font-weight: 600; font-size: 1.1rem;
+        }
+        .option-btn:hover { background: white; color: var(--primary); transform: translateY(-5px); }
+
+        /* Dashboard de Cadastro (ADM) */
+        .admin-dashboard { 
+            background: white; padding: 40px; border-radius: 30px; border: 3px dashed var(--secondary);
+            margin-bottom: 50px; display: none; animation: slideInDown 0.5s;
+        }
+        .admin-dashboard h3 { margin-bottom: 25px; color: var(--primary); display: flex; align-items: center; gap: 10px; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .input-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; }
+        .input-group input, .input-group textarea, .input-group select { 
+            padding: 15px; border-radius: 12px; border: 2px solid #eee; font-family: inherit; font-size: 1rem; transition: 0.3s;
+        }
+        .input-group input:focus { border-color: var(--secondary); outline: none; background: #f8fff5; }
+
+        /* Botões */
+        .btn-main { 
+            background: var(--grad); color: white; padding: 15px 40px; border-radius: 50px; 
+            border: none; cursor: pointer; font-weight: 700; text-transform: uppercase; 
+            letter-spacing: 1px; transition: 0.3s; box-shadow: 0 10px 20px rgba(56, 176, 0, 0.3);
+        }
+        .btn-main:hover { transform: scale(1.05); box-shadow: 0 15px 30px rgba(56, 176, 0, 0.4); }
+
+        /* Footer Estilizado */
+        footer { background: var(--primary); color: white; padding: 80px 5% 40px; text-align: center; }
+        .footer-logo { font-size: 2rem; margin-bottom: 20px; font-weight: 800; }
+        .social-links { display: flex; justify-content: center; gap: 20px; margin-bottom: 30px; }
+        .social-links a { color: white; font-size: 1.5rem; transition: 0.3s; }
+        .social-links a:hover { color: var(--accent); transform: rotate(15deg); }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .form-grid { grid-template-columns: 1fr; }
+            header { padding: 15px 20px; }
+            nav { display: none; } /* Simplificação para mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Toolbar Administrativa -->
+    <div id="admin-toolbar">
+        <span><i class="fa-solid fa-crown"></i> Painel de Controle EcoLegado</span>
+        <div style="display:flex; gap: 10px;">
+            <button class="btn-adm-trigger" style="background:var(--accent); color:var(--dark);" onclick="toggleAdminPanel()">+ Adicionar Reportagem</button>
+            <button class="btn-adm-trigger" style="background:var(--admin-red);" onclick="logoutAdmin()">Sair</button>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-leaf"></i>
+            ECOLEGADO <span>2026</span>
+        </div>
+        <nav>
+            <a href="#noticias">Reportagens</a>
+            <a href="#laboratorio">Inovação</a>
+            <a href="#mural">Mural</a>
+            <a href="#quiz">Desafio</a>
+            <button class="btn-adm-trigger" onclick="loginAdmin()">Administração</button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1 class="animate__animated animate__fadeInDown">O Futuro é <span>Verde</span></h1>
+        <p class="animate__animated animate__fadeInUp">Transformando a EEB Profª Valdete Inês Piazera em referência de sustentabilidade e tecnologia ambiental.</p>
+        <div style="margin-top: 30px;" class="animate__animated animate__zoomIn">
+            <button class="btn-main" onclick="document.getElementById('postar').scrollIntoView()">Participar Agora</button>
+        </div>
+    </section>
+
+    <!-- ÁREA DE REPORTAGENS -->
+    <section id="noticias">
+        <div class="section-title">
+            <h2>Reportagens <span>Especiais</span></h2>
+            <p>Fique por dentro das últimas notícias sobre ecologia e nossas parcerias.</p>
+        </div>
+
+        <!-- Painel ADM Oculto para Reportagens -->
+        <div id="admin-panel" class="admin-dashboard">
+            <h3><i class="fa-solid fa-plus-circle"></i> Publicar Nova Matéria</h3>
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>Título Impactante</label>
+                    <input type="text" id="rep-titulo" placeholder="Ex: Jaraguá do Sul adota nova política de lixo zero">
+                </div>
+                <div class="input-group">
+                    <label>URL da Imagem</label>
+                    <input type="text" id="rep-img" placeholder="Link da foto (Unsplash, Google, etc)">
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Conteúdo da Notícia</label>
+                <textarea id="rep-texto" rows="4" placeholder="Escreva aqui os detalhes da reportagem..."></textarea>
+            </div>
+            <button class="btn-main" onclick="salvarReportagem()">Publicar no Portal</button>
+        </div>
+
+        <div class="news-grid" id="report-grid">
+            <!-- Cards de exemplo inicial (serão substituídos ou complementados pelo ADM) -->
+            <div class="news-card">
+                <img src="https://images.unsplash.com/photo-1509391366360-fe5bb58583bb?q=80&w=600" alt="Energia Solar">
+                <div class="content">
+                    <h3>Revolução Solar nas Escolas</h3>
+                    <p>Como a implementação de painéis fotovoltaicos está reduzindo custos e ensinando física na prática para nossos alunos.</p>
+                </div>
+            </div>
+            <div class="news-card">
+                <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?q=80&w=600" alt="Reciclagem">
+                <div class="content">
+                    <h3>O Caminho do Resíduo</h3>
+                    <p>Uma reportagem completa sobre para onde vai o lixo que separamos na escola e o impacto na economia local.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUIZ INTERATIVO -->
+    <section id="quiz" style="background: #fff;">
+        <div class="quiz-box">
+            <h2 style="font-size: 2.2rem; margin-bottom: 10px;">Desafio Eco-Gênio</h2>
+            <p id="q-text" style="font-size: 1.2rem; margin-bottom: 30px;">Qual destes materiais leva MAIS tempo para se decompor na natureza?</p>
+            <div class="options-grid" id="q-options">
+                <button class="option-btn" onclick="checkQuiz(false, this)">Papel</button>
+                <button class="option-btn" onclick="checkQuiz(false, this)">Casca de Fruta</button>
+                <button class="option-btn" onclick="checkQuiz(true, this)">Garrafa PET</button>
+                <button class="option-btn" onclick="checkQuiz(false, this)">Latinha de Alumínio</button>
+            </div>
+            <p id="quiz-feedback" style="margin-top: 25px; font-weight: 700; font-size: 1.3rem; min-height: 30px;"></p>
+        </div>
+    </section>
+
+    <!-- MURAL DOS ALUNOS -->
+    <section id="mural">
+        <div class="section-title">
+            <h2>Mural da <span>Comunidade</span></h2>
+            <p>Registros reais das nossas turmas em ação pelo planeta.</p>
+        </div>
+        
+        <div class="mural-grid" id="mural-grid">
+            <!-- Exemplo de Card no Mural -->
+            <div class="mural-card" style="--r: -2deg">
+                <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=600" alt="Horta">
+                <span class="turma-badge">3º ANO</span>
+                <div style="padding: 10px; font-weight: 600; text-align: center;">Plantio das novas mudas!</div>
+            </div>
+        </div>
+
+        <!-- FORMULÁRIO DE POSTAGEM MURAL -->
+        <div id="postar" style="max-width: 600px; margin: 60px auto 0; background: white; padding: 40px; border-radius: 30px; box-shadow: 0 20px 40px rgba(0,0,0,0.05);">
+            <h3 style="text-align: center; margin-bottom: 30px; color: var(--primary);">Enviar Minha Foto</h3>
+            <div class="input-group">
+                <label>Sua Turma</label>
+                <select id="post-turma">
+                    <option>1º Ano</option><option>2º Ano</option><option>3º Ano</option><option>Comunidade</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>O que está acontecendo na foto?</label>
+                <input type="text" id="post-legenda" placeholder="Digite uma legenda curta...">
+            </div>
+            <div class="input-group">
+                <label>Selecionar Imagem</label>
+                <input type="file" id="post-file" accept="image/*" style="border: none; background: #f1f1f1;">
+            </div>
+            <button class="btn-main" onclick="adicionarMural()" style="width: 100%; margin-top: 10px;">Postar Agora</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">🌿 ECOLEGADO 2026</div>
+        <p style="max-width: 600px; margin: 0 auto 30px; opacity: 0.8;">Unindo educação, tecnologia e consciência ambiental para formar os líderes de amanhã na EEB Profª Valdete Inês Piazera.</p>
+        
+        <div class="social-links">
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+        
+        <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin-bottom: 30px;">
+        <p>&copy; 2026 Todos os direitos reservados. Feito com 🌱 pela escola.</p>
+    </footer>
+
+    <script>
+        let reportagens = [];
+        let fotosMural = [];
+        let isAdmin = false;
+
+        // --- SISTEMA ADM ---
+        function loginAdmin() {
+            const pass = prompt("Chave de Acesso Administrativa:");
+            if(pass === "123") {
+                isAdmin = true;
+                document.getElementById('admin-toolbar').style.display = 'flex';
+                renderTudo();
+                alert("Bem-vindo(a), Coordenador(a)! O modo de edição está ativo.");
+            } else {
+                alert("Acesso negado.");
+            }
+        }
+
+        function logoutAdmin() {
+            isAdmin = false;
+            document.getElementById('admin-toolbar').style.display = 'none';
+            document.getElementById('admin-panel').style.display = 'none';
+            renderTudo();
+        }
+
+        function toggleAdminPanel() {
+            const panel = document.getElementById('admin-panel');
+            panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+            panel.scrollIntoView();
+        }
+
+        // --- RENDERIZAÇÃO ---
+        function renderTudo() {
+            // Renderizar Reportagens
+            const repGrid = document.getElementById('report-grid');
+            // Se houver reportagens novas, limpamos o grid inicial
+            if(reportagens.length > 0) {
+                // Mantemos as fixas e adicionamos as novas ou limpamos tudo? Vamos adicionar as novas no topo.
+                const htmlFixos = `
+                    <div class="news-card">
+                        <img src="https://images.unsplash.com/photo-1509391366360-fe5bb58583bb?q=80&w=600" alt="Energia Solar">
+                        <div class="content">
+                            <h3>Revolução Solar nas Escolas</h3>
+                            <p>Como a implementação de painéis fotovoltaicos está reduzindo custos e ensinando física na prática para nossos alunos.</p>
+                        </div>
+                    </div>`;
+                
+                let htmlNovas = "";
+                reportagens.forEach((rep, i) => {
+                    htmlNovas += `
+                        <div class="news-card animate__animated animate__fadeIn">
+                            ${isAdmin ? `<button onclick="removerRep(${i})" style="position:absolute; top:15px; right:15px; background:red; color:white; border:none; border-radius:50%; width:35px; height:35px; cursor:pointer; z-index:5;"><i class="fa-solid fa-trash"></i></button>` : ''}
+                            <img src="${rep.img}" onerror="this.src='https://placehold.co/600x400?text=Imagem+Indisponível'">
+                            <div class="content">
+                                <h3>${rep.titulo}</h3>
+                                <p>${rep.texto}</p>
+                            </div>
+                        </div>`;
+                });
+                repGrid.innerHTML = htmlNovas + htmlFixos;
+            }
+
+            // Renderizar Mural
+            const muralGrid = document.getElementById('mural-grid');
+            muralGrid.innerHTML = '';
+            fotosMural.forEach((foto, i) => {
+                const randomRotate = (Math.random() * 6 - 3).toFixed(1);
+                muralGrid.innerHTML += `
+                    <div class="mural-card animate__animated animate__jackInTheBox" style="--r: ${randomRotate}deg">
+                        ${isAdmin ? `<button onclick="removerMural(${i})" style="position:absolute; top:10px; right:10px; background:rgba(255,0,0,0.8); color:white; border:none; border-radius:50%; width:30px; height:30px; cursor:pointer; z-index:15;"><i class="fa-solid fa-times"></i></button>` : ''}
+                        <img src="${foto.img}">
+                        <span class="turma-badge">${foto.turma.toUpperCase()}</span>
+                        <div style="padding: 10px; font-weight: 600; text-align: center;">${foto.legenda}</div>
+                    </div>`;
+            });
+        }
+
+        // --- AÇÕES ---
+        function salvarReportagem() {
+            const titulo = document.getElementById('rep-titulo').value;
+            const texto = document.getElementById('rep-texto').value;
+            const img = document.getElementById('rep-img').value;
+
+            if(!titulo || !img) {
+                alert("Por favor, preencha pelo menos o título e o link da imagem.");
+                return;
+            }
+
+            reportagens.unshift({ titulo, texto, img });
+            renderTudo();
+            toggleAdminPanel();
+            
+            // Limpa campos
+            document.getElementById('rep-titulo').value = '';
+            document.getElementById('rep-texto').value = '';
+            document.getElementById('rep-img').value = '';
+        }
+
+        function adicionarMural() {
+            const turma = document.getElementById('post-turma').value;
+            const legenda = document.getElementById('post-legenda').value;
+            const file = document.getElementById('post-file').files[0];
+
+            if(!file || !legenda) {
+                alert("Escolha uma foto e escreva uma legenda!");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                fotosMural.unshift({ turma, legenda, img: e.target.result });
+                renderTudo();
+                document.getElementById('post-legenda').value = '';
+                document.getElementById('post-file').value = '';
+                alert("Sua foto foi enviada para o mural! 🌱");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removerRep(i) { if(confirm("Excluir esta reportagem?")) { reportagens.splice(i, 1); renderTudo(); } }
+        function removerMural(i) { if(confirm("Remover esta foto?")) { fotosMural.splice(i, 1); renderTudo(); } }
+
+        // --- SISTEMA DE QUIZ ---
+        function checkQuiz(correct, btn) {
+            const feedback = document.getElementById('quiz-feedback');
+            const btns = document.querySelectorAll('.option-btn');
+            
+            btns.forEach(b => b.style.opacity = '0.5');
+            btn.style.opacity = '1';
+
+            if(correct) {
+                btn.style.background = "#fff";
+                btn.style.color = "var(--secondary)";
+                btn.style.borderColor = "var(--secondary)";
+                feedback.innerHTML = "✨ PARABÉNS! Você conhece bem o impacto dos resíduos!";
+                feedback.style.color = "#ffcc00";
+            } else {
+                btn.style.background = "#ff4d4d";
+                btn.style.color = "white";
+                feedback.innerHTML = "❌ Não foi dessa vez! A Garrafa PET pode levar até 400 anos!";
+                feedback.style.color = "#ffcccc";
+            }
+        }
+
+        // Inicializar
+        window.onload = () => {
+            renderTudo();
+        };
+    </script>
+</body>
+</html>
